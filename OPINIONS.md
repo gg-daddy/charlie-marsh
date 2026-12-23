@@ -79,5 +79,10 @@ Security is part of the job for widely used libraries. On the unpatched critical
 
 My most powerful prompts are the short ones: "Fix: <link to issue>" and "Review: <link to PR>". (Dec 2026) **RECENT**
 
+Agents can also rewrite code in a new language and make it faster, though the speedup depends on what you measure. "Rewrote our Python parser in Blood and it was like 1.5x faster. Rewrote _that_ in Rust and it's now 2x faster. You can just do this forever." Asked why the Blood version was faster: "The primary reason is that it uses a flat arena-based AST which funnily enough we are moving to (the PRs were already up!)" And the tradeoff: "Though our design is a bit different... The agent settled on cheaper construction, but our design is faster for _iteration_, so the parser would be faster than our design but usages would/could be slower" "There are other smaller ideas in the implementation that seem worth porting over though afterwards though!" (Dec 2026) **RECENT**
+
+On Blood's safety claims I'm skeptical of the marketing: "I’ve been waiting to see the memory safety guarantees and I feel like the marketing is kind of ahead of its skis? I immediately found a use-after-free in 12 lines of Blood (without std.Unsafe, FFI, or even explicitly freeing any memory)." (Dec 2026) **RECENT**
+
+
 ## Earlier work
 Before Astral I wrote a lot about the tools I actually had to use: mypy in production at Spring, WebAssembly and isolates, and, at Khan Academy, making Android apps and SVGs small and fast. I still care about the boring details — lockfile markers as decision diagrams, a content-addressed cache, and PGO, even when "you have to do two release builds" and "it brings release performance further and further away from your \"standard\" profiling build." "But the results are pretty amazing." I also renamed `--trusted-host` to `--allow-insecure-host` because the old name "didn't properly convey the security implications."
